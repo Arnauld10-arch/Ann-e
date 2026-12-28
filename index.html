@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bonne année 2027</title>
+  <style>
+    :root {
+      --night: #090b20;
+      --gold: #ffd87a;
+      --pink: #ff74a6;
+      --cream: #fff9ea;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 216, 122, .16), transparent 26rem),
+        radial-gradient(circle at 85% 75%, rgba(255, 116, 166, .13), transparent 30rem),
+        var(--night);
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.75) 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255,216,122,.7) 1px, transparent 1.5px);
+      background-size: 67px 67px, 101px 101px;
+      background-position: 0 0, 31px 44px;
+      opacity: .45;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .card {
+      width: min(680px, 100%);
+      min-height: 540px;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 28px;
+      padding: 52px 28px;
+    }
+
+    .intro {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(1.05rem, 3vw, 1.35rem);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #deddf1;
+      transition: opacity .35s ease, transform .35s ease;
+    }
+
+    .gift-button {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      width: min(270px, 65vw);
+      padding: 0;
+      filter: drop-shadow(0 24px 25px rgba(0,0,0,.38));
+      transition: transform .25s ease, filter .25s ease;
+      animation: float 2.2s ease-in-out infinite;
+    }
+
+    .gift-button:hover,
+    .gift-button:focus-visible {
+      transform: scale(1.045) rotate(-2deg);
+      filter: drop-shadow(0 28px 28px rgba(255,216,122,.18));
+      outline: none;
+    }
+
+    .gift-button:focus-visible { border-radius: 28px; }
+
+    .gift-button svg { display: block; width: 100%; height: auto; }
+
+    .message {
+      display: none;
+      max-width: 620px;
+    }
+
+    .message.visible {
+      display: block;
+      animation: reveal .9s cubic-bezier(.18,.85,.28,1.1) both;
+    }
+
+    .message h1 {
+      margin: 0;
+      font-size: clamp(2.15rem, 8vw, 5.2rem);
+      line-height: 1.02;
+      font-weight: 400;
+      color: var(--gold);
+      text-wrap: balance;
+      text-shadow: 0 0 28px rgba(255,216,122,.24);
+    }
+
+    .message p {
+      margin: 24px 0 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(.85rem, 2vw, 1rem);
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: #d8d6e8;
+    }
+
+    .confetti {
+      position: fixed;
+      z-index: 3;
+      top: -20px;
+      width: 8px;
+      height: 16px;
+      pointer-events: none;
+      animation: fall var(--duration) linear forwards;
+    }
+
+    @keyframes float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -12px; }
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(30px) scale(.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fall {
+      to { transform: translate(var(--drift), 105vh) rotate(760deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gift-button { animation: none; }
+      .message.visible { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <main>
+    <section class="card" aria-live="polite">
+      <p class="intro" id="intro">Cliquez sur le cadeau pour découvrir votre vœu</p>
+      <button class="gift-button" id="gift" type="button" aria-label="Ouvrir le cadeau">
+        <svg viewBox="0 0 300 260" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="box" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#ff83ad"/>
+              <stop offset="1" stop-color="#df3f79"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="150" cy="239" rx="112" ry="14" fill="#050615" opacity=".55"/>
+          <path d="M42 112h216v124H42z" fill="url(#box)" stroke="#ffb4cd" stroke-width="5"/>
+          <rect x="125" y="112" width="50" height="124" fill="#ffd87a"/>
+          <path d="M31 79h238v51H31z" fill="#f45c91" stroke="#ffc1d5" stroke-width="5"/>
+          <rect x="125" y="79" width="50" height="51" fill="#ffd87a"/>
+          <path d="M150 82C121 78 101 65 105 44c3-18 27-20 36 1 8-21 32-19 35-1 4 21-16 34-26 38z" fill="#ffd87a" stroke="#fff1af" stroke-width="4"/>
+          <path d="M150 81v52" fill="none" stroke="#fff1af" stroke-width="4"/>
+        </svg>
+      </button>
+      <div class="message" id="message">
+        <h1>Arnauld te souhaite une bonne et Heureuse année 2027&nbsp;!</h1>
+        <p>Que cette nouvelle année vous apporte joie et bonheur</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const gift = document.getElementById('gift');
+    const intro = document.getElementById('intro');
+    const message = document.getElementById('message');
+
+    function celebrate() {
+      const colors = ['#ffd87a', '#ff74a6', '#72d6ff', '#fff9ea', '#9d87ff'];
+      for (let i = 0; i < 70; i++) {
+        const piece = document.createElement('i');
+        piece.className = 'confetti';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.setProperty('--duration', (2.5 + Math.random() * 2.5) + 's');
+        piece.style.setProperty('--drift', (Math.random() * 240 - 120) + 'px');
+        piece.style.animationDelay = (Math.random() * .8) + 's';
+        piece.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+        document.body.appendChild(piece);
+        piece.addEventListener('animationend', () => piece.remove());
+      }
+    }
+
+    gift.addEventListener('click', () => {
+      gift.hidden = true;
+      intro.style.opacity = '0';
+      intro.style.transform = 'translateY(-8px)';
+      setTimeout(() => { intro.hidden = true; }, 350);
+      message.classList.add('visible');
+      celebrate();
+    });
+  </script>
+</body>
+</html>
